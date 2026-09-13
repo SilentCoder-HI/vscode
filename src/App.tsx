@@ -3,6 +3,7 @@ import type { KeyboardEvent, MouseEvent } from 'react'
 import PageRouter from './pages/PageRouter'
 import type { ElectronAPI, ExtensionInfo } from './types/electron'
 import Navbar from './components/navbar'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 
 
 const initialCode = '// Select a file from the Explorer to begin\n'
@@ -255,12 +256,36 @@ function App() {
     }
   }
 
+  const [toggle, setToggle] = useState<boolean>(true)
+
   function renderEntries(parent = '') {
     const children = entries.filter((entry) => entry.parent === parent)
     return <>{newEntry?.parent === parent && <input autoFocus className="my-1 w-full border border-[#4aa3ff] bg-[#181d1b] px-2 py-1 text-[#e6eee7] outline-none" value={newEntryName} onChange={(event) => setNewEntryName(event.target.value)} onKeyDown={submitCreate} onBlur={() => setNewEntry(null)} placeholder={newEntry.isDirectory ? 'Folder name' : 'File name.ext'} />}{children.map((entry) => (
       <div key={entry.path}>
-        <button className={`block w-full px-2 py-1 text-left text-[#b6c3ba] hover:bg-[#30413a] hover:text-white ${activeFile?.path === entry.path ? 'bg-[#30413a] text-white' : ''}`} onClick={() => entry.isDirectory ? toggleFolder(entry) : openFile(entry)} onContextMenu={(event: MouseEvent<HTMLButtonElement>) => { event.preventDefault(); setContextMenu({ x: event.clientX, y: event.clientY, entry }) }}>
-          {entry.icon?.startsWith('data:image/') && <img className="mr-2 inline-block h-4 w-4 object-contain" src={entry.icon} alt="" />}{entry.name}
+        <button
+          className={`flex flex-row justify-start items-center w-full px-2 py-1 text-left text-[#b6c3ba] hover:bg-[#30413a] hover:text-white ${activeFile?.path === entry.path ? 'bg-[#30413a] text-white' : ''
+            }`}
+          onClick={() => {
+            if (entry.isDirectory) {
+              toggleFolder(entry);
+              setToggle(!toggle);
+            } else {
+              openFile(entry);
+            }
+          }}
+          onContextMenu={(event: React.MouseEvent<HTMLButtonElement>) => {
+            event.preventDefault();
+            setContextMenu({
+              x: event.clientX,
+              y: event.clientY,
+              entry,
+            });
+          }}
+        ><span>
+            {entry.isDirectory && (toggle ? <ChevronRight /> : <ChevronDown />)}
+          </span>
+          {entry.icon?.startsWith('data:image/') && <img className="mr-2 inline-block h-4 w-4 object-contain" src={entry.icon} alt="" />}
+          {entry.name}
         </button>
         {entry.isDirectory && expanded.has(entry.path) && <div className="pl-3">{renderEntries(entry.path)}</div>}
       </div>
@@ -270,7 +295,7 @@ function App() {
     <Navbar variant="top" onOpenFile={openStandaloneFile} onOpenFolder={openWorkspaceFolder} onSearch={searchFromNavbar} />
     <div className="flex h-[calc(100vh-66px)]">
       <Navbar variant="sidebar" activePage={page} onNavigate={setPage} />
-      <aside className="w-61.25 shrink-0 overflow-auto border-r border-[#303c37] bg-[#202a27] max-sm:w-47.5">
+      <aside className="w-61.25 scrollbar-hide shrink-0 overflow-auto border-r border-[#303c37] bg-[#202a27] max-sm:w-47.5">
         <div className="flex justify-between px-3.5 pb-2.5 pt-4 font-mono text-[11px] tracking-widest text-[#d7dfd9]">
           <span>{page === 'extensions' ? 'EXTENSIONS' : 'EXPLORER'}</span>
           <span>...</span>

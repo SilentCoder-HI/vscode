@@ -6,9 +6,9 @@ type WelcomeProps = {
 
 export default function Welcome({ onOpenFile, onOpenFolder, onExtensions }: WelcomeProps) {
   return <section className="mx-auto max-w-5xl px-8 py-[9vh] sm:px-16">
-    <p className="font-mono text-[11px] font-medium tracking-[0.1em] text-[#a6c9a8]">NORTHSTAR WORKBENCH / 01</p>
+    <p className="font-mono text-[11px] font-medium tracking-widest text-[#a6c9a8]">NORTHSTAR WORKBENCH / 01</p>
     <h1 className="mt-8 text-5xl font-semibold leading-[0.95] text-[#f5f1e8] sm:text-7xl lg:text-[6.5rem]">Code without<br /><em className="not-italic text-[#4aa3ff]">compromise.</em></h1>
-    <p className="mt-5 max-w-[450px] text-base leading-relaxed text-[#aab8ae]">A focused desktop workspace built from React, Monaco, and Electron. Your source, extensions, and tools in one quiet place.</p>
+    <p className="mt-5 max-w-112.5 text-base leading-relaxed text-[#aab8ae]">A focused desktop workspace built from React, Monaco, and Electron. Your source, extensions, and tools in one quiet place.</p>
     <div className="mt-8 flex flex-wrap gap-3">
       <button className="border border-[#4aa3ff] bg-[#4aa3ff] px-5 py-3 text-sm font-medium text-[#101820] transition hover:bg-[#82c0ff]" onClick={onOpenFolder}>Open folder <span className="ml-2">{'->'}</span></button>
       <button className="border border-[#4b5b52] px-5 py-3 text-sm text-[#d7dfd9] transition hover:border-[#4aa3ff] hover:text-[#82c0ff]" onClick={onOpenFile}>Open file</button>

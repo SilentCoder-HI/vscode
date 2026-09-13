@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import AdmZip from 'adm-zip'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const builtInExtensionsRoot = resolve(__dirname, '../vscode-main/extensions')
+const builtInExtensionsRoot = resolve(__dirname, '../extensions')
 let workspaceRoot = null
 let iconTheme = null
 let selectedIconTheme = 'default'
